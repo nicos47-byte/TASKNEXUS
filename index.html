@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TaskNexus | TaskFlow</title>
+<link rel="stylesheet" href="css/style.css">
+<script src="js/script.js" defer>
+</script>
+</head>
+<body>
+<header>
+<a class="brand" href="#accueil">
+<span class="brand-mark" aria-hidden="true">◈</span> TASK<span>NEXUS</span>
+</a>
+<nav>
+<a href="#accueil">Accueil</a>
+<a href="#creation">Créer</a>
+<a href="#taches">Tâches</a>
+</nav>
+</header>
+<main id="accueil">
+<section class="hero">
+<small> TASKFLOW / ESPACE DE PRODUCTIVITÉ</small>
+<h1>Bienvenue dans <span>TaskNexus.</span>
+</h1>
+<p>Organize. Focus. Execute.</p>
+</section>
+<aside aria-label="Statistiques">
+<div>Total des tâches<strong id="total">0</strong>
+</div>
+<div>Terminées<strong id="done">0</strong>
+</div>
+<div>En attente<strong id="pending">0</strong>
+</div>
+<div class="progress">Progression <strong id="percent">0 %</strong>
+<progress id="progress" max="100" value="0">
+</progress>
+</div>
+</aside>
+<div class="workspace">
+<section class="panel" id="creation">
+<small>01 / CRÉATION</small>
+<h2 id="form-title">Nouvelle tâche</h2>
+<form id="task-form">
+<label for="title">Titre</label>
+<input id="title" required maxlength="120" placeholder="Ex. Finaliser le projet">
+<label for="description">Description</label>
+<textarea id="description" rows="5" placeholder="Décris ta tâche...">
+</textarea>
+<label for="priority">Priorité</label>
+<select id="priority">
+<option>Basse</option>
+<option selected>Moyenne</option>
+<option>Haute</option>
+</select>
+<button class="primary" id="submit">+ Ajouter</button>
+<button type="button" id="cancel" hidden>Annuler</button>
+</form>
+<p id="message" role="status">
+</p>
+</section>
+<section class="panel" id="taches">
+<small>02 / GESTION</small>
+<h2>Mes tâches</h2>
+<div class="filters" aria-label="Filtres">
+<button data-filter="all" aria-pressed="true">Toutes</button>
+<button data-filter="pending" aria-pressed="false">En attente</button>
+<button data-filter="done" aria-pressed="false">Terminées</button>
+</div>
+<div id="list">
+</div>
+</section>
+</div>
+</main>
+<footer>◈ TASKNEXUS — TaskFlow · HTML5 / CSS3 / JavaScript</footer>
+</body>
+</html>

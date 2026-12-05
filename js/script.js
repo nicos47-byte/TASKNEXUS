@@ -1,0 +1,16 @@
+'use strict';
+const $ = id => document.getElementById(id);
+const key = 'tasknexus.tasks.v1';
+let tasks = [], filter = 'all', editing = null;
+try { const saved = JSON.parse(localStorage.getItem(key) || '[]'); if(Array.isArray(saved)) tasks = saved; } catch(e) { $('message').textContent = 'Impossible de lire les données sauvegardées.'; }
+function save(){ try { localStorage.setItem(key, JSON.stringify(tasks)); } catch(e){ $('message').textContent = 'Sauvegarde indisponible dans ce navigateur.'; } }
+function stats(){ const done = tasks.filter(t=>t.done).length; $('total').textContent=tasks.length; $('done').textContent=done; $('pending').textContent=tasks.length-done; const p=tasks.length?Math.round(done/tasks.length*100):0; $('percent').textContent=p+' %'; $('progress').value=p; }
+function element(tag,text,cls){ const e=document.createElement(tag); e.textContent=text; if(cls)e.className=cls; return e; }
+function action(label,fn){const b=element('button',label); b.type='button'; b.addEventListener('click',fn); return b;}
+function render(){ const list=$('list'); list.replaceChildren(); const visible=tasks.filter(t=>filter==='all'||(filter==='done'?t.done:!t.done)); if(!visible.length)list.append(element('p','Aucune tâche à afficher.','empty')); visible.forEach(t=>{const card=element('article','','task'+(t.done?' completed':'')); card.style.setProperty('--priority',({Basse:'#4ade80',Moyenne:'#fb923c',Haute:'#f87171'})[t.priority]); card.append(element('span',t.priority,'badge'),element('span',t.done?'Terminée':'En attente','status'),element('h3',t.title),element('p',t.description)); const actions=element('div','','actions'); actions.append(action(t.done?'Rouvrir':'Terminer',()=>{t.done=!t.done;update();}),action('Modifier',()=>edit(t)),action('Supprimer',()=>{tasks=tasks.filter(x=>x.id!==t.id);if(editing===t.id)reset();update();})); card.append(actions);list.append(card);}); stats(); }
+function update(){save();render();}
+function reset(){editing=null;$('task-form').reset();$('form-title').textContent='Nouvelle tâche';$('submit').textContent='+ Ajouter';$('cancel').hidden=true;}
+function edit(t){editing=t.id;$('title').value=t.title;$('description').value=t.description;$('priority').value=t.priority;$('form-title').textContent='Modifier la tâche';$('submit').textContent='Enregistrer';$('cancel').hidden=false;$('title').focus();}
+$('task-form').addEventListener('submit',e=>{e.preventDefault();const title=$('title').value.trim();if(!title){$('message').textContent='Le titre est obligatoire.';$('title').focus();return;}const data={title,description:$('description').value.trim(),priority:$('priority').value};if(editing!==null){const t=tasks.find(t=>t.id===editing);if(t)Object.assign(t,data);}else{tasks.unshift({...data,id:Date.now().toString(36)+Math.random().toString(36).slice(2),done:false});} $('message').textContent=editing!==null?'Tâche modifiée.':'Tâche ajoutée.';reset();filter='all';syncFilters();update();});
+function syncFilters(){document.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===filter)));}
+document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.filter;syncFilters();render();}));$('cancel').addEventListener('click',reset);render();
